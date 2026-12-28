@@ -157,7 +157,7 @@ let lap=1, score=0, best=0, quarters=0, hearts=3, shield=false, usedHat=false, s
 let lane=0, gz=0, hurtT=0, fz=Math.PI, spd=0, boost=0, trip=0, airY=0, airV=0, swingT=-1, rollT=-1, swingWait=0, autoT=-9, kick=0, fireT=0, recoil=0, aimT=0, hatOn=0, deadT=0, danceN=0, bank=0, legYaw=0, passed=false, first=true, taught={}, falling=false, yaw=0, idleT=0, walk=null, vib=0, imgT=0, combo=0;
 const pos=john.position, vel=V(), fly={t:0,s:0,from:V(),q:null}, tip=V(), tmp=V(), tmp2=V(), look=V(), keys=new Set();
 const beat=(()=>{const n=parseInt(new URLSearchParams(location.search).get('beat'));return n>0&&n<1e8?n:0})(); try{best=+localStorage.getItem('john-best-run')||0;first=!localStorage.getItem('john-knows')}catch{}
-const week=()=>1+6*(lap-1), num=n=>Math.floor(n).toLocaleString('en-US');
+const week=()=>lap, num=n=>Math.floor(n).toLocaleString('en-US');
 const show=(id,v)=>{$(id).hidden=!v}, say=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
 let bigTimer=0; function big(t,s='',ms=1400){const b=$('big');clearTimeout(bigTimer);b.className='';b.textContent=t;if(s){const e=document.createElement('small');e.textContent=s;b.append(e)}void b.offsetWidth;b.className='on';bigTimer=setTimeout(()=>b.className='off',ms)}
 const cap=t=>{const c=$('cap');if(t){c.textContent=t;c.className='on'}else c.className=''};
@@ -269,7 +269,7 @@ function bossStep(dt){P.t+=dt;const bz=pos.z-13.5;boom.position.set(0,1.95+Math.
 // he dances. Phil comes up behind him and sees his shadow
 function won(){go('won');won.n=0;slowTo=1;pts(500*lap);warn.forEach(w=>w.visible=false);snd.setMusic('traffic');setGrab('float');cur&&cur.stop();cur=null;play('Dance',.0,1,[.4,6.5,11,3.6,9][danceN++%5]);P.st='gone';phil.visible=false;ripple(pos);sfx.win();big('YOU GOT HIM','',1700)}
 function wonStep(dt){const t=T,at=(n,k,f)=>{if(t>k&&won.n<n){won.n=n;f()}};spd=9;pos.z-=dt*9;fz=wrap(fz+wrap(.1-fz)*damp(8,dt));boom.position.y-=dt*(boom.position.y>-8?6:0);
-  at(1,2.5,()=>{phil.visible=true;P.st='pop';P.t=0;sfx.pop();sfx.slow();shards.burst(tmp.set(pos.x+1.05,.2,pos.z-1.7),16,'#8a5a3a',5)});at(2,3.3,()=>{gloom.visible=true;sfx.slam()});at(3,3.7,()=>{big('SIX MORE WEEKS','',1500);sfx.thunder();shake=.5;acidTo=.5});
+  at(1,2.5,()=>{phil.visible=true;P.st='pop';P.t=0;sfx.pop();sfx.slow();shards.burst(tmp.set(pos.x+1.05,.2,pos.z-1.7),16,'#8a5a3a',5)});at(2,3.3,()=>{gloom.visible=true;sfx.slam()});at(3,3.7,()=>{big('SIX MORE DAYS OF WINTER','',1500);sfx.thunder();shake=.5;acidTo=.5});
   if(won.n>=1){P.t+=dt;P.x=pos.x+1.05;P.z=pos.z-1.7;P.y=-1.5+1.5*Math.min(1,P.t*5)-(t>5.1?(t-5.1)*7:0);P.sq=1+.1*Math.sin(clock*22)*(t>3.7?1:0);P.ry=-.2}
   if(gloom.visible){const k=ease((t-3.3)/.7);gloom.position.set(pos.x*.4,.045,pos.z+1.2);gloom.scale.set(3.4*k+.01,5.5*k+.01,1)}
   if(t>5.5){gloom.visible=phil.visible=boom.visible=false;acidTo=0;lap++;lane=0;setGrab('gun');cur&&cur.stop();cur=null;play('RunAim',0);fz=Math.PI;hurtT=1;startRun()}}
@@ -303,13 +303,17 @@ $('buy').addEventListener('click',()=>{snd.unlock();buy()}); $('start').addEvent
 let muted=false; $('mute').addEventListener('click',()=>{muted=!muted;snd.unlock();snd.mute(muted);$('mute').setAttribute('aria-pressed',!muted);$('waves').style.display=muted?'none':''});
 // the soundtrack stays on its owner's computer, which hands it over for the right code. This device then remembers it
 const db=f=>new Promise((y,n)=>{const r=indexedDB.open('john2000',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onerror=()=>n(r.error);r.onsuccess=()=>{const q=f(r.result.transaction('f','readwrite').objectStore('f'));q.onsuccess=()=>y(q.result);q.onerror=()=>n(q.error)}});
-const askJacket=async c=>{try{const r=await fetch(pack.song.replace(/\/song$/,'/jacket'),{method:'POST',body:c,credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(45000)});if(r.status!=200)return r.status;const b=await r.blob();await db(o=>o.put(b,'jacket')).catch(()=>{});if(window.gotJacket)await window.gotJacket(b);return 200}catch{return 0}};
+const askJacket=async c=>{const one=async n=>{try{const r=await fetch(pack.song.replace(/\/song$/,'/jacket'+(n>1?n:'')),{method:'POST',body:c,credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(45000)});if(r.status!=200)return r.status;const b=await r.blob();await db(o=>o.put(b,'jacket'+(n>1?n:''))).catch(()=>{});if(window.gotJacket)await window.gotJacket(b,n);return 200}catch{return 0}};const a=await one(1);if(a!=200&&a!=204)return a;const b=await one(2);return b==200?200:a};
 const sayNote=t=>{$('note').textContent=t}, songOn=()=>{show('song',false);show('codebox',false);sayNote('Soundtrack on')};
 $('song').addEventListener('click',()=>{show('song',false);show('codebox',true);$('code').focus()});
-$('codebox').addEventListener('submit',async e=>{e.preventDefault();const c=$('code').value.trim();if(!c||$('codego').disabled)return;snd.unlock();$('codego').disabled=true;sayNote('Checking');let b=null,why='';
-  try{const r=await fetch(pack.song,{method:'POST',body:c,credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(45000)});if(r.ok){sayNote('Loading soundtrack');b=await r.arrayBuffer()}else why=r.status==403?"That code isn't right. Try again":r.status==429?'Too many wrong tries. Wait 15 minutes':'x'}catch{why='x'}
-  if(b)try{await snd.useSong(b);$('code').blur();songOn();if(mode=='menu')snd.setMusic('menu');db(o=>o.put(b,'song')).catch(()=>{});askJacket(c).then(r=>{if(r==200)sayNote('Soundtrack on. Beat Phil for a secret jacket')})}catch{why='x'}
-  if(why)sayNote(why=='x'?"The soundtrack isn't available right now. You can still play":why);$('codego').disabled=false});
+// one code, typed once: it brings the song and the pictures, and this device keeps it so new pictures turn up by themselves
+const keepCode=c=>db(o=>o.put(c,'code')).catch(()=>{});
+const getSong=async c=>{let b=null;try{const r=await fetch(pack.song,{method:'POST',body:c,credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(45000)});if(!r.ok)return r.status;sayNote('Loading soundtrack');b=await r.arrayBuffer();await snd.useSong(b)}catch{return 0}songOn();if(mode=='menu')snd.setMusic('menu');db(o=>o.put(b,'song')).catch(()=>{});return 200};
+const freshen=c=>askJacket(c).then(r=>{if(r==200||r==204){keepCode(c);db(o=>o.put(Date.now(),'seen')).catch(()=>{})}else if(r==403)db(o=>o.delete('code')).catch(()=>{});return r});
+$('codebox').addEventListener('submit',async e=>{e.preventDefault();const c=$('code').value.trim();if(!c||$('codego').disabled)return;snd.unlock();$('codego').disabled=true;sayNote('Checking');const r=await getSong(c);
+  if(r==200){$('code').blur();keepCode(c);freshen(c).then(q=>{if(q==200)sayNote('Soundtrack on. Beat Phil for the secret skins')})}
+  else sayNote(r==403?"That code isn't right. Try again":r==429?'Too many wrong tries. Wait 15 minutes':"The soundtrack isn't available right now. You can still play");$('codego').disabled=false});
+if(window.gotJacket)(async()=>{try{const c=await db(o=>o.get('code'));if(!c)return;const[a,b,t]=[await db(o=>o.get('jacket')),await db(o=>o.get('jacket2')),await db(o=>o.get('seen'))];if(!a||!b||!(Date.now()-t<432e5))setTimeout(()=>freshen(c),1500)}catch{}})();
 try{db(o=>o.get('song')).then(b=>{if(b)snd.useSong(b).then(songOn).catch(()=>{})}).catch(()=>{})}catch{}
 
 
