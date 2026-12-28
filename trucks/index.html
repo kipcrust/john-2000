@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>John 2000</title>
+<meta name="description" content="Three games, one keytar. Walk John up to a cabinet and play.">
+<meta property="og:url" content="https://kipcrust.github.io/john-2000/">
+<meta property="og:title" content="John 2000">
+<meta property="og:description" content="Three games, one keytar. Walk John up to a cabinet and play.">
+<meta property="og:image" content="https://kipcrust.github.io/john-2000/preview.jpg">
+<meta name="robots" content="noindex">
+<link rel="icon" href="preview.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Mr+Dafoe&family=Russo+One&display=swap">
+<style>:root{color-scheme:dark;--pink:#ff5cc0;--cyan:#4fe6ff;--ink:#160830;--sun:#ffe14a;--acid:#a6ff3d;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:#fff;font:600 16px/1.35 "Chakra Petch",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+.full{position:fixed;inset:0;display:grid;justify-items:center;text-align:center;padding:calc(20px + var(--t)) 20px calc(20px + var(--b));z-index:5}
+#menu{align-content:space-between;background:linear-gradient(#160830cc,#16083000 34%,#16083000 52%,#160830e6 84%)}
+.logo{position:relative;font:400 clamp(76px,21vw,168px)/.8 "Russo One",Impact,sans-serif;background:linear-gradient(#fff 8%,#8fdcff 40%,#3b2a9c 51%,#ff5cc0 55%,#ffe9b0 92%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #2a0f5c);margin:0}
+.logo span{display:block;font:400 .86em/.78 "Mr Dafoe",cursive;color:var(--pink);-webkit-text-fill-color:var(--pink);margin:-.12em 0 0 .5em;transform:rotate(-5deg);text-shadow:0 0 18px #ff2ba0}
+.go{min-height:60px;padding:0 44px;border-radius:12px;background:var(--sun);color:#2a0a3c;font:400 24px "Russo One",Impact,sans-serif;box-shadow:0 5px 0 #c2561e}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #c2561e}
+#bar{width:220px;height:14px;border-radius:8px;background:#ffffff2e;overflow:hidden;margin:23px auto}#bar i{display:block;height:100%;width:0;background:var(--sun)}
+.how{margin:16px 0 10px;font-size:16px}#song{min-height:44px;padding:0 14px;margin:-6px 0 6px;background:none;text-decoration:underline;text-underline-offset:4px;font-size:15px}.small{font-size:13px;opacity:.85;margin:0;max-width:60ch}.small a{color:inherit}
+#hud{position:fixed;left:calc(16px + var(--l));top:calc(14px + var(--t));z-index:4;pointer-events:none}
+#hearts{display:flex;gap:5px}#hearts i{width:30px;height:28px;background:#ff3d7f;clip-path:path("M15 27C6 20 0 15 0 8.500 0 3.500 3.700 0 8 0c3 0 5.600 1.700 7 4.300C16.400 1.700 19 0 22 0c4.300 0 8 3.500 8 8.500C30 15 24 20 15 27z");transition:transform .2s}#hearts i.gold{background:var(--sun)}#hearts i.x{background:#ffffff40;transform:scale(.82)}
+#q{display:flex;align-items:center;gap:7px;margin-top:8px;font:400 23px/1 "Russo One",Impact,sans-serif;text-shadow:0 2px 0 #2a0f5c,0 0 4px #000}#q i{width:20px;height:20px;border-radius:50%;background:var(--sun);box-shadow:inset 0 0 0 3px #b9811a}
+#score{position:fixed;right:calc(70px + var(--r));top:calc(9px + var(--t));z-index:4;text-align:right;pointer-events:none}#snum{display:inline-block;font:400 38px/1.15 "Russo One",Impact,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 3px 0 #2a0f5c,0 0 3px #000;transform-origin:100% 50%}#snum.pop{animation:spop .18s}@keyframes spop{0%{transform:scale(1.25)}}#score small{display:block;font-size:15px;text-shadow:0 1px 4px #000}#score.lead #snum{color:var(--sun)}#score.lead small{visibility:hidden}
+#boss{position:fixed;top:calc(92px + var(--t));left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 56px));text-align:center;z-index:2;pointer-events:none}#boss b{font:400 20px "Russo One",Impact,sans-serif;text-shadow:0 2px 5px #000}.hp{height:14px;border-radius:7px;background:#0d041fb3;box-shadow:0 0 0 2px #ffffff90;overflow:hidden;margin-top:5px}.hp i{display:block;height:100%;width:100%;background:#c06bff}#pips{display:flex;gap:7px;justify-content:center;margin-top:9px}#pips i{width:15px;height:15px;border-radius:50%;background:#0d041fb3;box-shadow:0 0 0 2px #ffffffb0}#pips i.x{background:var(--sun)}
+#mute{position:fixed;right:calc(14px + var(--r));top:calc(12px + var(--t));width:44px;height:44px;border-radius:50%;background:#160830a6;z-index:6;display:grid;place-items:center;padding:0}
+#big{position:fixed;left:0;right:0;top:25%;text-align:center;z-index:3;pointer-events:none;font:400 clamp(40px,12vw,96px)/1 "Russo One",Impact,sans-serif;text-shadow:0 4px 0 #2a0f5c,0 0 30px #ff2ba0;opacity:0;padding:0 12px;text-wrap:balance}#big small{display:block;font:700 clamp(17px,4.4vw,26px)/1.3 "Chakra Petch",sans-serif;margin-top:10px}#big.on{animation:pop .3s cubic-bezier(.2,1.6,.4,1) forwards}#big.off{opacity:0;transition:opacity .3s}@keyframes pop{from{opacity:0;transform:scale(1.7)}to{opacity:1;transform:none}}
+#cap{position:fixed;left:20px;right:20px;bottom:calc(13% + var(--b));text-align:center;z-index:4;font:400 clamp(26px,7vw,44px)/1.2 "Russo One",Impact,sans-serif;text-shadow:0 2px 10px #000,0 0 2px #000;pointer-events:none;opacity:0;transition:opacity .5s}#cap.on{opacity:1}
+.bars::before,.bars::after{content:"";position:fixed;left:0;right:0;height:9%;background:#000;z-index:3;pointer-events:none}.bars::before{top:0}.bars::after{bottom:0}
+#hint{position:fixed;left:0;right:0;bottom:calc(11% + var(--b));text-align:center;z-index:3;pointer-events:none;font:400 clamp(25px,7vw,38px)/1.1 "Russo One",Impact,sans-serif;color:var(--sun);text-shadow:0 3px 0 #2a0f5c,0 0 8px #000;animation:hb .5s infinite alternate}@keyframes hb{to{transform:scale(1.07)}}
+#buy{position:fixed;left:50%;bottom:calc(30px + var(--b));transform:translateX(-50%);z-index:5;width:min(340px,calc(100vw - 40px));padding:13px 18px 15px;border-radius:16px;background:var(--sun);color:#2a0a3c;box-shadow:0 6px 0 #c2561e;display:grid;gap:4px;animation:bin .22s}@keyframes bin{from{transform:translate(-50%,40px);opacity:0}}#buy small{font-weight:700;font-size:15px;opacity:.75}#buy b{font:400 25px/1.05 "Russo One",Impact,sans-serif}#buy span{font-size:17px;line-height:1.2}#buy em{font:400 20px "Russo One",Impact,sans-serif;justify-self:center;margin-top:5px;padding:4px 16px;border-radius:20px;background:#2a0a3c;color:var(--sun)}#buy:active{transform:translate(-50%,4px);box-shadow:0 2px 0 #c2561e}#buy.poor{background:#8d7fa8;box-shadow:0 6px 0 #4d4266}#buy.poor em{color:#ff8f9f}#buy.no{animation:no .3s}@keyframes no{25%,75%{transform:translate(calc(-50% - 8px))}50%{transform:translate(calc(-50% + 8px))}}
+#red{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;box-shadow:inset 0 0 130px 30px #ff1744;transition:opacity .25s}
+#end{align-content:space-between;background:linear-gradient(#160830d9,#16083000 40%,#16083000 60%,#160830e6 90%)}#end h2{font:400 clamp(24px,7vw,38px)/1.02 "Russo One",Impact,sans-serif;margin:30px 0 0}#fin{display:block;font:400 clamp(72px,23vw,170px)/1 "Russo One",Impact,sans-serif;text-shadow:0 6px 0 #2a0f5c,0 0 40px #ff2ba0}#end.top #fin,#end.top #stats{color:var(--sun)}#end p{margin:6px 0 0;font-size:21px;text-shadow:0 2px 5px #000}#end div:last-child{display:grid;gap:12px;justify-items:center}#share{min-height:52px;padding:0 30px;border-radius:12px;background:#160830cc;border:3px solid #fff;font:400 19px "Russo One",Impact,sans-serif}
+@media (max-height:480px){.logo{font-size:88px}.how{margin:8px 0 6px}#boss{top:calc(12px + var(--t));width:40vw}#big{top:18%;font-size:44px}#buy{bottom:12px}#fin{font-size:72px}#end h2{margin-top:4px}#end div:last-child{grid-auto-flow:column}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;transition:none!important}}
+.how{margin:16px 0 10px;font-size:16px}#song{min-height:44px;padding:0 14px;margin:-6px 0 6px;background:none;text-decoration:underline;text-underline-offset:4px;font-size:15px}#codebox{display:flex;gap:8px;justify-content:center;margin:0 0 4px}#code{width:210px;min-width:0;height:44px;padding:0 12px;border:2px solid #ffffff99;border-radius:10px;background:#160830d9;color:#fff;font:600 16px "Chakra Petch",system-ui,sans-serif;-webkit-user-select:text;user-select:text;touch-action:auto}#code::placeholder{color:#ffffffb0}#code:focus{outline:3px solid var(--cyan);outline-offset:1px}#codego{min-width:56px;height:44px;border-radius:10px;background:var(--cyan);color:#160830}#codego:disabled{opacity:.5}#note{margin:0 0 8px;font-size:15px}#note:empty{display:none}.small{font-size:13px;opacity:.85;margin:0;max-width:60ch}.small a{color:inherit}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Game view"></canvas>
+<div id="red"></div>
+<div id="hud" hidden><div id="hearts"></div><div id="q"><i></i><span id="qnum">0</span></div></div>
+<div id="score" hidden><span id="snum">0</span><small id="goal"></small></div>
+<div id="boss" hidden><b>Phil</b><div class="hp"><i id="bhp"></i></div><div id="pips"><i></i><i></i><i></i></div></div>
+<div id="big" aria-live="polite"></div><div id="cap" aria-live="polite"></div><div id="hint" hidden></div>
+<button id="buy" type="button" hidden><small id="bstep"></small><b id="bname2"></b><span id="beff"></span><em id="bprice"></em></button>
+<button id="mute" type="button" aria-label="Sound" aria-pressed="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z" fill="#fff"/><path id="waves" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button>
+<div class="full" id="menu"><h1 class="logo">JOHN<span>2000</span></h1>
+ <div><div id="bar"><i></i></div><button class="go" id="start" type="button" hidden>Start</button><p class="how" id="how"></p><button id="song" type="button">Enter soundtrack code</button><form id="codebox" hidden><input id="code" type="text" aria-label="Soundtrack code" placeholder="Soundtrack code" maxlength="100" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go"><button id="codego" type="submit">OK</button></form><p id="note" role="status"></p>
+ <p class="small">Keytar by <a href="https://sketchfab.com/3d-models/keytar-9c99cdd5c4f348c4bf3ca9aad84d8f04">SamuelGendron</a>, groundhog by JuanG3D, arcade machine by <a href="https://sketchfab.com/3d-models/arcade-machine-low-poly-b0131e1a3c7743d3bd5f39a030430760">Riyan</a> (all CC BY 4.0). Resized and simplified.</p></div></div>
+<div class="full" id="end" hidden><div><h2>John scored<span id="fin">0</span></h2><p id="stats"></p></div><div><button class="go" id="again" type="button">Again</button><button id="share" type="button">Text it</button></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script>
+const oops=()=>{if(!window.started&&!document.getElementById('bar').hidden)document.getElementById('how').textContent="It couldn't load. Try reloading the page."};addEventListener('error',oops);addEventListener('unhandledrejection',oops);
+if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch');
+</script>
+<script type="module" src="game.js"></script>
+<button id="toplaza" type="button">Plaza</button>
+<style>#toplaza{position:fixed;left:calc(14px + env(safe-area-inset-left));top:calc(14px + env(safe-area-inset-top));z-index:20;display:none;min-height:44px;padding:0 20px;border-radius:22px;background:#160830e0;border:2px solid #ff5cc0;color:#fff;font:400 17px "Russo One",Impact,sans-serif;cursor:pointer}body:has(#menu:not([hidden])) #toplaza,body:has(#end:not([hidden])) #toplaza{display:block}</style>
+<script>document.getElementById('toplaza').addEventListener('click',()=>{if(parent!==self)try{if(parent.document.getElementById('game')){parent.postMessage('plaza','*');return}}catch{}try{sessionStorage.setItem('plaza','1')}catch{}location.href='../index.html'+location.hash});</script>
+</body>
+</html>
