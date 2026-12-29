@@ -98,6 +98,15 @@ export const sfx={
   hurt:on(t=>{tone(t,240,.2,.24,'square',{to:80,cut:1600});const f=tone1.frequency;f.cancelScheduledValues(t);f.setValueAtTime(420,t);f.setValueAtTime(420,t+.16);f.exponentialRampToValueAtTime(20000,t+.42);for(let i=0;i<4;i++)hiss(t+i*.045,.03,.14,'bandpass',900+i*500)}),
   clunk:on(t=>{hiss(t,.05,.7,'lowpass',2600,300);tone(t,95,.14,.7,'square',{to:50,cut:700});hiss(t+.13,.04,.5,'bandpass',1800,700);tone(t+.24,150,.09,.5,'square',{to:70,cut:900})}),
   zap:on(t=>tone(t,300,.22,.07,'triangle',{to:820})),
+  drop:on(t=>{tone(t,520,.2,.10,'sawtooth',{to:90,cut:2600});tone(t+.2,150,.55,.55,'sine',{to:34});hiss(t+.2,.3,.22,'lowpass',1800,150)}),
+  join:on((t,n=1)=>{const[g]=grid();tone(g,F(PENT[Math.min(9,n-1)]),.12,.045,'square',{cut:2600,det:key()})}),
+  snap:on(t=>{hiss(t,.05,.12,'highpass',4200,2200);tone(t,1500+Math.random()*500,.10,.022,'triangle',{to:700})}),
+  sizzle:on(t=>hiss(t,.16,.12,'bandpass',3200,1100)),
+  soak:on(t=>{tone(t,250,.17,.17,'sine',{to:85});tone(t+.05,150,.14,.10,'sine',{to:62})}),
+  glass:on(t=>{hiss(t,.16,.24,'highpass',5200,2600);for(let i=0;i<5;i++)tone(t+i*.022,2100+Math.random()*2600,.24,.022,'sine')}),
+  fizz:on(t=>{for(let i=0;i<4;i++)hiss(t+i*.05,.035,.16,'bandpass',3600-i*600);tone(t,520,.3,.07,'sawtooth',{to:50,cut:2200})}),
+  crackle:on(t=>{hiss(t,.022,.09,'bandpass',3000+Math.random()*2500);hiss(t+.035+Math.random()*.03,.018,.07,'bandpass',4200)}),
+  shock:on(t=>{for(let i=0;i<7;i++)hiss(t+i*.04,.03,.24,'bandpass',i%2?4200:2300);tone(t,110,.34,.20,'sawtooth',{to:75,cut:2600})}),
   thunder:on(t=>{hiss(t,2.2,.5,'lowpass',700,60);hiss(t+.12,1.2,.25,'lowpass',1800,90)}),
   win:on(t=>[61,64,68,73,76].forEach((n,i)=>tone(t+i*.09,F(n),.5,.12,'square',{cut:3500}))),
   slow:on(t=>tone(t,500,1.4,.22,'sawtooth',{to:45,cut:1600,cut2:200})),
@@ -108,4 +117,4 @@ export const sfx={
   tele:on(t=>{const[,n]=grid();tone(t,F(PENT[5+((n*3%5)+5)%5]+12),.10,.05,'sine',{det:key()});hiss(t,.05,.09,'highpass',3000)}),
   slam:on(t=>{tone(t,120,.7,.7,'sine',{to:30});hiss(t,.5,.3,'lowpass',1500,100)})};
 // the same sound twice in a blink is just noise: let one through
-{const gap={shoot:0,hit:.06,boom:.11,pop:.06,ting:.07,plow:.08,whack:.08,bonk:.09,thud:.07,zap:.07,slam:.14,clunk:.08,jump:.08,returned:.08,tele:.05,volley:.1,win:.25,boost:.15},last={};for(const k in sfx){const f=sfx[k],w=gap[k]??.05;if(w)sfx[k]=(...a)=>{const n=C?C.currentTime:0;if(n-(last[k]??-9)<w)return;last[k]=n;f(...a)}}}
+{const gap={shoot:0,hit:.06,boom:.11,pop:.06,ting:.07,soak:.05,drop:.3,join:.05,snap:.06,sizzle:.08,glass:.09,fizz:.08,crackle:.09,shock:.2,plow:.08,whack:.08,bonk:.09,thud:.07,zap:.07,slam:.14,clunk:.08,jump:.08,returned:.08,tele:.05,volley:.1,win:.25,boost:.15},last={};for(const k in sfx){const f=sfx[k],w=gap[k]??.05;if(w)sfx[k]=(...a)=>{const n=C?C.currentTime:0;if(n-(last[k]??-9)<w)return;last[k]=n;f(...a)}}}
